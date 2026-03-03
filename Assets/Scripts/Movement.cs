@@ -7,6 +7,12 @@ public class Movement : MonoBehaviour
     /// </summary>
     [SerializeField]
     private float moveSpeed;
+    [SerializeField]
+    private float increaseAmount;
+    [SerializeField]
+    private float increaseCycleTime;
+
+    private float lastTime = 0f;
 
     /// <summary>
     /// 플레이어의 이동 방향
@@ -17,5 +23,11 @@ public class Movement : MonoBehaviour
     private void Update()
     {
         transform.position += MoveDirection * moveSpeed * Time.deltaTime;
+
+        if(Time.time - lastTime > increaseCycleTime)
+        {
+            moveSpeed += increaseAmount;
+            lastTime = Time.time;
+        }
     }
 }
